@@ -2,6 +2,11 @@ import { notFound } from 'next/navigation'
 import { JobDescription } from '@/components/JobDescription'
 // import { ApplicationForm } from '@/components/ApplicationForm'
 
+// Static export needs every job page listed here; keep in sync with the jobs below
+export function generateStaticParams() {
+  return [{ id: '7' }]
+}
+
 async function getJob(id: string) {
   await new Promise((resolve) => setTimeout(resolve, 1000))
 
