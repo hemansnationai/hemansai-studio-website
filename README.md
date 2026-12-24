@@ -1,12 +1,4 @@
 # HemansAI website
-
-Next.js 16, React 19, Tailwind 4 and [chatcn](https://chatcn.dev).
-
-```bash
-pnpm install
-pnpm dev
-```
-
 ## Hosting
 
 Cloudflare Workers. `pnpm build` writes plain files to `out/`, and `npx wrangler deploy` sends them with one small Worker (`worker/`) that answers `/api/contact`.
