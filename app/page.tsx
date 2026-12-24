@@ -1,130 +1,55 @@
-// Craft Imports
-import { Section, Container } from "@/components/craft";
-import Balancer from "react-wrap-balancer";
+import { FocusAccordion } from '@/components/ui/chatcn/focus-accordion';
+import { ButtonLink, LightUp, PixelEdge, ProductCard, Rise, TextLink } from '@/components/kit';
+import { Hero } from '@/components/site/hero';
+import { Handbook, ProductRail, Redline, Repo } from '@/components/site/product-parts';
+import { Steps } from '@/components/site/steps';
+import { products, questions } from '@/data/site';
 
-// Components
-import Link from "next/link";
+const product = (id: string) => products.find((p) => p.id === id)!;
 
-// Icons
-import { File, Pen, Tag, Boxes, User, Folder } from "lucide-react";
-
-// This page is using the craft.tsx component and design system
 export default function Home() {
   return (
-    <Section>
-      <Container>
-        <ExampleJsx />
-      </Container>
-    </Section>
+    <>
+      <Hero />
+
+      <section className="wrap band">
+        <div className="mb-6 flex items-baseline max-lg:hidden justify-between gap-4">
+          <h2 className="h3">Products</h2>
+          <TextLink href="/products" className="b6">See all</TextLink>
+        </div>
+        <div className="lg:hidden"><ProductRail /></div>
+        <div className="hidden gap-4 lg:grid lg:grid-cols-12">
+          <Rise className="min-w-0 lg:col-span-7"><ProductCard product={product('masterdexter')} sizes="(min-width: 1024px) 57vw, 100vw" className="[&>span:first-child]:min-h-0 [&>span:first-child]:aspect-video" /></Rise>
+          <Rise className="min-w-0 lg:col-span-5" delay={60}><ProductCard product={product('dextar')} sizes="(min-width: 1024px) 40vw, 100vw" /></Rise>
+          <Rise className="min-w-0 lg:col-span-4"><Repo /></Rise>
+          <Rise className="min-w-0 lg:col-span-4" delay={60}><Handbook /></Rise>
+          <Rise className="min-w-0 lg:col-span-4" delay={120}><Redline sizes="32vw" /></Rise>
+        </div>
+      </section>
+
+      <section className="wrap pt-8 pb-20 md:pb-36">
+        <LightUp
+          className="h1 max-w-[1000px] text-balance!"
+          text="If a script solves the problem, we don’t add AI. When a problem needs AI, we build it, test it with real users and stay with it."
+        />
+      </section>
+
+      <PixelEdge />
+      <Steps />
+      <PixelEdge flip />
+
+      <section className="wrap band grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <h2 className="h3">Questions</h2>
+        <FocusAccordion items={questions} className="hai-faq max-w-none rounded-none border-0 border-b pb-0 shadow-none" />
+      </section>
+
+      <PixelEdge />
+      <section className="bg-chatcn-bg-subtle">
+        <div className="wrap band flex flex-wrap items-center justify-between gap-8">
+          <h2 className="h1">Have a problem worth solving?</h2>
+          <ButtonLink href="/contact-us" size="lg" arrow>Write to us</ButtonLink>
+        </div>
+      </section>
+    </>
   );
 }
-
-// This is just some example JS to demonstrate automatic styling from brijr/craft
-const ExampleJsx = () => {
-  return (
-    <article className="prose-m-none">
-      <h1>
-        <Balancer>
-          AI Product & Service Studio
-        </Balancer>
-      </h1>
-      <p>
-      AI studio with a scalable and structured approach to solve AI challenges for businesses and individuals.
-      </p>
-      <div className="grid md:grid-cols-3 gap-4 mt-6 not-prose">
-        <Link
-          className="border h-48 bg-accent/50 rounded-lg p-4 flex flex-col justify-between hover:scale-[1.02] transition-all"
-          href="https://www.dextar.co/"
-          target="_blank"
-        >
-          <Pen size={32} />
-          <span>
-            Dextar{" "}
-            <span className="block text-sm text-muted-foreground">
-              AI Engineering & Consulting
-            </span>
-          </span>
-        </Link>
-        <Link
-          className="border h-48 bg-accent/50 rounded-lg p-4 flex flex-col justify-between hover:scale-[1.02] transition-all"
-          href="https://www.masterdexter.io/"
-          target="_blank"
-
-        >
-          <File size={32} />
-          <span>
-            MasterDexter{" "}
-            <span className="block text-sm text-muted-foreground">
-            How to Build & Apply AI for You (and Your Business)
-            </span>
-          </span>
-        </Link>
-        <Link
-          className="border h-48 bg-accent/50 rounded-lg p-4 flex flex-col justify-between hover:scale-[1.02] transition-all"
-          href="https://www.masterdexter.io/ai-engineer-hq"
-          target="_blank"
-        >
-          <User size={32} />
-          <span>
-            AI Engineer HQ
-{" "}
-            <span className="block text-sm text-muted-foreground">
-            AI Engineering Without Years of Struggle or a PhD!
-            </span>
-          </span>
-        </Link>
-        <Link
-          className="border h-48 bg-accent/50 rounded-lg p-4 flex flex-col justify-between hover:scale-[1.02] transition-all"
-          href="https://newsletter.himanshuramchandani.co/subscribe"
-          target="_blank"
-        >
-          <Tag size={32} />
-          <span>
-            AI Newsletter{" "}
-            <span className="block text-sm text-muted-foreground">
-            Get AI Leadership & Engineering how-to, case studies, insightful stories, news, research paper breakdowns, webinars, and resources.
-            </span>
-          </span>
-        </Link>
-        <Link
-          className="border h-48 bg-accent/50 rounded-lg p-4 flex flex-col justify-between hover:scale-[1.02] transition-all"
-          href="https://god-level-python.notion.site/The-Elite-AI-Leadership-Accelerator-1adffb33c49580488ae2c6179178a51b?pvs=4"
-          target="_blank"
-        >
-          <Tag size={32} />
-          <span>
-            The Elite [AI Leadership Accelerator]{" "}
-            <span className="block text-sm text-muted-foreground">
-            Build your second brain for Leading AI Products/Projects.
-            </span>
-          </span>
-        </Link>
-        {/* <Link
-          className="border h-48 bg-accent/50 rounded-lg p-4 flex flex-col justify-between hover:scale-[1.02] transition-all"
-          href="/posts/categories"
-          target="_blank"
-        >
-          <Boxes size={32} />
-          <span>
-            Categories{" "}
-            <span className="block text-sm text-muted-foreground">
-              Categories from your WordPress
-            </span>
-          </span>
-        </Link>
-        <a
-          className="border h-48 bg-accent/50 rounded-lg p-4 flex flex-col justify-between hover:scale-[1.02] transition-all"
-          href="https://github.com/9d8dev/next-wp"
-        >
-          <Folder size={32} />
-          <span>
-            Documentation{" "}
-            <span className="block text-sm text-muted-foreground">
-              How to use `next-wp`
-            </span>
-          </span>
-        </a> */}
-      </div>
-    </article>
-  );
-};

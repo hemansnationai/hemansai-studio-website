@@ -1,0 +1,259 @@
+/* HemansAI theme, v2. Light only. Loaded after globals.css, so these values win. */
+:root {
+  color-scheme: light;
+
+  --chatcn-gray-100: #f6f7f9;
+  --chatcn-gray-200: #eff0f3;
+  --chatcn-gray-300: #e6e8eb;
+  --chatcn-gray-400: #dcdee2;
+  --chatcn-gray-500: #cfd1d6;
+  --chatcn-gray-600: #aeb1b7;
+  --chatcn-gray-700: #83868d;
+  --chatcn-gray-800: #686c74;
+  --chatcn-gray-900: #4f525b;
+  --chatcn-gray-1000: #11141a;
+
+  --chatcn-bg: #ffffff;
+  --chatcn-bg-subtle: #f6f7f9;
+  --chatcn-surface: #ffffff;
+  --chatcn-card: #ffffff;
+  --chatcn-inset: #f6f7f9;
+
+  --chatcn-fg: #11141a;
+  --chatcn-fg-muted: #4f525b;
+  --chatcn-fg-subtle: #686c74;
+  --chatcn-fg-faint: #aeb1b7;
+
+  --chatcn-border: #e6e8eb;
+  --chatcn-border-hover: #cfd1d6;
+  --chatcn-border-strong: #83868d;
+
+  --chatcn-fill: #f6f7f9;
+  --chatcn-fill-hover: #eff0f3;
+  --chatcn-fill-active: #e6e8eb;
+
+  --chatcn-primary: #11141a;
+  --chatcn-primary-hover: #353a45;
+  --chatcn-primary-fg: #ffffff;
+  --chatcn-accent: #3859cf;
+  --chatcn-accent-fg: #ffffff;
+
+  --chatcn-green: #17703f;
+  --chatcn-blue: #3859cf;
+  --chatcn-amber: #8a5300;
+  --chatcn-red: #b3261e;
+
+  --chatcn-radius-xs: 4px;
+  --chatcn-radius-sm: 6px;
+  --chatcn-radius-md: 8px;
+  --chatcn-radius-lg: 12px;
+  --chatcn-radius-xl: 16px;
+  --chatcn-radius-2xl: 24px;
+
+  --hai-cyan: #7bf6fe;
+  --hai-blue-press: #2c48ad;
+  --hai-raised: 0 1px 2px rgb(17 20 26 / 0.05);
+  --hai-float: 0 1px 2px rgb(17 20 26 / 0.05), 0 16px 40px -16px rgb(17 20 26 / 0.16);
+  --hai-control: cubic-bezier(0.23, 1, 0.32, 1);
+  --hai-arrive: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 3 levels of depth: flat, raised, floating. */
+  --chatcn-shadow-border: 0 0 0 1px var(--chatcn-border);
+  --chatcn-shadow-xs: 0 0 0 1px var(--chatcn-border), var(--hai-raised);
+  --chatcn-shadow-sm: 0 0 0 1px var(--chatcn-border);
+  --chatcn-shadow-sm-hover: 0 0 0 1px var(--chatcn-border-hover);
+  --chatcn-shadow-md: 0 0 0 1px var(--chatcn-border);
+  --chatcn-shadow-lg: 0 0 0 1px var(--chatcn-border), var(--hai-float);
+  --chatcn-shadow-xl: 0 0 0 1px var(--chatcn-border), var(--hai-float);
+  --chatcn-shadow-input-focus: 0 0 0 2px var(--chatcn-accent);
+}
+
+::selection {
+  background: var(--hai-cyan);
+  color: var(--chatcn-fg);
+}
+
+/* In a layer, so a component that draws its own ring does not get two. */
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--chatcn-bg);
+    color: var(--chatcn-fg);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--chatcn-accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Type */
+  .h1 { font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.04em; text-wrap: balance; }
+  .h3 { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+  @media (min-width: 768px) {
+    .h1 { font-size: 44px; line-height: 48px; }
+    .h3 { font-size: 28px; line-height: 34px; }
+  }
+  .h5 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+  .h6 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .t2 { font-size: 16px; line-height: 24px; font-weight: 500; }
+  .t3 { font-size: 15px; line-height: 22px; font-weight: 500; }
+  .t4 { font-size: 14px; line-height: 20px; font-weight: 500; }
+  .b0 { font-size: 16px; line-height: 26px; }
+  .b3 { font-size: 15px; line-height: 22px; }
+  .b6 { font-size: 13px; line-height: 20px; }
+  .c4 { font-size: 12px; line-height: 16px; font-weight: 500; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Space */
+  .wrap {
+    width: 100%;
+    max-width: 2200px;
+    margin-inline: auto;
+    --hai-pad: 16px;
+    padding-inline: var(--hai-pad);
+  }
+  .band { padding-block: 64px; }
+  @media (min-width: 768px) {
+    .wrap { --hai-pad: clamp(24px, 3.5vw, 64px); }
+    .band { padding-block: 96px; }
+  }
+
+  /* Legal text */
+  .prose { font-size: 15px; line-height: 26px; color: var(--chatcn-fg-muted); overflow-wrap: anywhere; }
+  .prose h2 {
+    margin: 48px 0 12px;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--chatcn-fg);
+  }
+  .prose p { margin-bottom: 16px; }
+  .prose ul { margin-bottom: 16px; }
+  .prose li { position: relative; padding-left: 24px; margin-bottom: 8px; }
+  /* A bullet is one square of the logo. */
+  .prose li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    background: var(--chatcn-accent);
+  }
+  .prose li li::before { background: var(--chatcn-gray-600); }
+  .prose li ul { margin: 8px 0 0; }
+  .prose strong { font-weight: 600; color: var(--chatcn-fg); }
+  .prose a {
+    color: var(--chatcn-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    border-radius: 4px;
+  }
+  .prose a:hover { color: var(--hai-blue-press); }
+}
+
+/* Motion. Every keyframe starts hidden and ends at the element's own style, so nothing depends on it. */
+@keyframes hai-rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes hai-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes hai-pixel {
+  from { opacity: 0; transform: scale(0); }
+}
+@keyframes hai-pop {
+  from { opacity: 0; transform: scale(0.96); }
+}
+.hai-rise { animation: hai-rise 520ms var(--hai-arrive) backwards; }
+.hai-drop { animation: hai-drop 180ms var(--hai-control) backwards; }
+.hai-pop { animation: hai-pop 180ms var(--hai-control) backwards; }
+.hai-pixel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hai-pixel 520ms var(--hai-arrive) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hai-rise,
+  .hai-pixel { animation: none; }
+  .hai-drop,
+  .hai-pop { animation: hai-fade 150ms ease backwards; }
+  .hai-move { transition: none !important; }
+}
+@keyframes hai-fade {
+  from { opacity: 0; }
+}
+
+/* chatcn parts, sized for a website instead of a chat panel. */
+.hai-questions footer button {
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hai-questions [role="radiogroup"] { gap: 8px; }
+.hai-questions [data-slot="questionnaire-option"] { box-shadow: 0 0 0 1px var(--chatcn-border); }
+.hai-questions [data-slot="questionnaire-option"]:hover { box-shadow: 0 0 0 1px var(--chatcn-border-hover); }
+.hai-questions [data-option-index] { align-items: center; min-height: 56px; padding-inline: 16px; }
+.hai-questions [data-option-index] > span > span:first-child { font-size: 16px; line-height: 24px; font-weight: 500; }
+.hai-questions [id$="-q"] { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.025em; }
+
+.hai-tabs [role="tab"] { font-size: 14px; }
+.hai-tabs [role="tablist"] { padding-inline: 0; }
+.hai-tabs [role="tab"]:first-child { margin-left: -12px; }
+.hai-tabs [role="tablist"] > i { background: var(--chatcn-accent); }
+
+.hai-faq > div { margin-inline: 0; }
+.hai-faq > div::before { inset-inline: 0 !important; }
+.hai-faq section > div { padding-inline: 0 !important; }
+.hai-faq button[aria-expanded] { padding-inline: 0; height: auto; min-height: 56px; padding-block: 14px; }
+.hai-faq button[aria-expanded] > span:first-child { font-size: 16px; line-height: 24px; opacity: 1 !important; }
+.hai-faq button[aria-expanded]:hover { background: none; color: var(--chatcn-accent); }
+.hai-faq button[aria-expanded]:hover > span:first-child { color: inherit; }
+.hai-faq section > div { font-size: 15px; line-height: 22px; }
+.hai-faq button[aria-expanded="true"] > span:last-child { background: var(--chatcn-accent); }
+
+/* The row of products runs to the edge of the screen, and the next card always shows. */
+.hai-rail h3 { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em; }
+.hai-rail > ul { margin-inline: calc(var(--hai-pad) * -1); padding-inline: var(--hai-pad); scroll-padding-inline: var(--hai-pad); }
+.hai-rail > ul > li { width: min(300px, 100vw - 56px) !important; }
+
+/* Bigger targets for fingers, with the same look. */
+@media (pointer: coarse) {
+  [data-slot="contact-card"] a.underline-offset-2 { padding-block: 10px; margin-block: -10px; }
+  .hai-questions nav button { position: relative; }
+  .hai-questions nav button::after { content: ""; position: absolute; inset: -10px -2px; }
+}
+
+/* Page changes: the old page leaves quickly, the new one settles in. */
+::view-transition-old(.hai-page) { animation: hai-leave 120ms ease both; }
+::view-transition-new(.hai-page) { animation: hai-enter 280ms var(--hai-arrive) both; }
+@keyframes hai-leave { to { opacity: 0; } }
+@keyframes hai-enter { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+/* The bar stays still, on top, while pages change under it. */
+::view-transition-group(hai-bar) { z-index: 1; }
+.hai-bar { view-transition-name: hai-bar; }
+
+/* chatcn chart in our blue. */
+.hai-chart { --chatcn-chart-1: var(--chatcn-accent); }

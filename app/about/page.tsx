@@ -1,62 +1,71 @@
-import Link from "next/link"
+import Image from 'next/image';
+import { ContactCard } from '@/components/ui/chatcn/contact-card';
+import { HourglassIcon, MessagesSquareIcon, ToolIcon, UserRoundCheckIcon } from '@/lib/chatcn-icons';
+import { company } from '@/data/site';
+import { PageHead, PixelEdge, PixelMark, Rise } from '@/components/kit';
+import { page } from '@/lib/seo';
 
-export default function AboutPage() {
+export const metadata = page('/about', 'Studio, HemansAI', 'Who builds HemansAI products, and how we choose what to build.');
+
+/** Add the photo to public/ and put its path here, for example '/himanshu.jpg'. */
+const photo: string | null = null;
+
+const rules = [
+  { icon: MessagesSquareIcon, rule: 'We know 5 people with the problem', detail: 'And we have spoken to them.' },
+  { icon: ToolIcon, rule: 'A simpler tool can’t solve it', detail: 'If it can, we say so.' },
+  { icon: UserRoundCheckIcon, rule: 'We would use it ourselves', detail: 'We are the first users.' },
+  { icon: HourglassIcon, rule: 'We know when to stop', detail: 'No real users in 60 days, and we retire it.' },
+];
+
+export default function Studio() {
   return (
-    <div className="bg-white py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl lg:max-w-4xl">
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl mb-12">About HemansAI</h1>
+    <>
+      <PageHead title="A small studio that builds in the open" line="We build AI products, use them ourselves and teach what we learn." glyph="studio" />
 
-          <section className="mb-16">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">AI Product & Service Studio</h3>
-            <p className="text-lg leading-8 text-gray-600">
-              HemansAI is committed to helping businesses and individuals with artificial intelligence solutions. We
-              bring a structured and scalable approach to solving AI challenges. Whether you&apos;re an enterprise looking to
-              streamline operations or a leader aiming to build AI expertise, we are your trusted partner on this
-              journey.
-            </p>
-          </section>
-
-          <section className="mb-16">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">Solving AI Challenges with AI Expertise</h3>
-            <p className="text-lg leading-8 text-gray-600">
-              At HemansAI, we offer a diverse range of AI-focused services and products from AI Engineering, Consulting,
-              and Development to Education. We believe that AI has the power to transform industries and improve lives.
-              Implementing AI requires the right tools, knowledge, and guidance. At HemansAI, we are passionate about
-              bridging the gap between technology and real-world applications.
-            </p>
-          </section>
-
-          <section className="mb-16">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">Building an AI Ecosystem Since 2018</h3>
-            <p className="text-lg leading-8 text-gray-600">
-              HemansAI was started in 2018 by{" "}
-              <Link
-                href="https://www.linkedin.com/in/hemansnation/"
-                className="text-blue-600 hover:text-blue-800 transition-colors"
-              >
-                Himanshu Ramchandani
-              </Link>
-              . At that time we were doing research and providing services in AI. From there we are continuously
-              learning and building our way to create an ecosystem for AI-focused products and services. Be part of our
-              mission to make AI accessible, scalable, and impactful for everyone, helping businesses stay ahead of the
-              curve and individuals build meaningful skills for the future.
-            </p>
-          </section>
-
-          <div className="mt-10 flex items-center justify-center gap-x-6 text-white">
-            <Link
-              href="/contact-us"
-              className="rounded-md  text-white px-3.5 py-2.5 text-sm font-semibold  shadow-sm hover:border hover:border-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            >
-              Contact Us
-            </Link>
-            <Link href="/" className="text-sm font-semibold leading-6 text-gray-900">
-              Learn more about our services <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+      <section className="wrap grid items-center gap-10 pt-4 pb-16 md:grid-cols-2 md:pb-24 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="relative grid aspect-square lg:aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-chatcn-inset">
+          {photo ? (
+            <Image src={photo} alt="Himanshu Ramchandani" fill sizes="(min-width: 768px) 540px, 100vw" className="object-cover" />
+          ) : (
+            <PixelMark label="The HemansAI mark, built from small squares" className="aspect-square w-3/5 lg:w-2/5" />
+          )}
         </div>
-      </div>
-    </div>
-  )
+        <div>
+          <h2 className="h3">Himanshu Ramchandani</h2>
+          <p className="b0 mt-4 max-w-[680px] text-chatcn-fg-muted">
+            Himanshu builds AI systems for businesses and runs AI Engineer HQ, where engineers take real projects from problem statement to deployment. Microsoft MVP.
+          </p>
+          <ContactCard
+            className="mt-8 max-w-[480px]"
+            name="Himanshu Ramchandani"
+            jobTitle="Founder"
+            company="HemansAI"
+            email={company.email}
+            timeZone={company.timeZone}
+            links={[{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/hemansnation/' }, { label: 'GitHub', href: 'https://github.com/hemansnation' }]}
+          />
+        </div>
+      </section>
+
+      <PixelEdge />
+      <section className="bg-chatcn-bg-subtle">
+        <div className="wrap band">
+          <h2 className="h3 mb-10">How we choose what to build</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {rules.map(({ icon: Icon, rule, detail }, i) => (
+              <li key={rule} data-icon-trigger="">
+                <Rise delay={(i % 2) * 60} className="flex h-full flex-col gap-10 rounded-2xl border border-chatcn-border bg-chatcn-card p-6">
+                  <Icon draw="parent" aria-hidden="true" className="size-6 text-chatcn-accent" />
+                  <div>
+                    <h3 className="h6">{rule}</h3>
+                    <p className="b3 mt-1 text-chatcn-fg-muted">{detail}</p>
+                  </div>
+                </Rise>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
 }

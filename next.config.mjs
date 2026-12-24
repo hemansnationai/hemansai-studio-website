@@ -1,19 +1,17 @@
-const hostnames = [
-  'process.env.WORDPRESS_HOSTNAME',
-  'hemansai.com']
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // Every page is static, so export plain files to ./out for Cloudflare to serve
+  // Every page is static, so export plain files to ./out for Cloudflare to serve.
+  // Redirects are in public/_redirects, and /api is in worker/index.ts.
   output: 'export',
   images: {
-    // Static exports have no server to run the Next.js image optimizer
-    unoptimized: true,
-    remotePatterns: hostnames.map(hostname => ({
-        protocol: 'https',
-        hostname
-    }))
-  }
-}
+    // No server to resize pictures, so the sizes are made ahead of time by scripts/images.mjs.
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
+    deviceSizes: [640, 960, 1600],
+    imageSizes: [320],
+  },
+  experimental: { inlineCss: true, optimizePackageImports: ['@phosphor-icons/react', 'radix-ui'] },
+};
 
 export default nextConfig;
