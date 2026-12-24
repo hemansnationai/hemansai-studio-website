@@ -1,15 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: { inlineCss: true, viewTransition: true, optimizePackageImports: ['@phosphor-icons/react', 'radix-ui'] },
-  async redirects() {
-    return [
-      { source: '/careers', destination: '/work-with-us', permanent: true },
-      { source: '/careers/:id', destination: '/work-with-us', permanent: true },
-      // The cancellation policy links to this older address.
-      { source: '/terms-and-conditions', destination: '/terms-of-service', permanent: true },
-    ];
+  // Every page is static, so export plain files to ./out for Cloudflare to serve.
+  // Redirects are in public/_redirects, and /api is in worker/index.ts.
+  output: 'export',
+  images: {
+    // No server to resize pictures, so the sizes are made ahead of time by scripts/images.mjs.
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
+    deviceSizes: [640, 960, 1600],
+    imageSizes: [320],
   },
+  experimental: { inlineCss: true, optimizePackageImports: ['@phosphor-icons/react', 'radix-ui'] },
 };
 
 export default nextConfig;
