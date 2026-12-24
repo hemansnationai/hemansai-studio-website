@@ -1,9 +1,14 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "hemansai-studio-website",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
+  // Keep variables that were added in the dashboard. Without this, each deploy deletes them.
+  "keep_vars": true,
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   }
 }

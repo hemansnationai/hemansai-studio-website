@@ -46,8 +46,9 @@ export function Header() {
 
   useEffect(() => setPanel(''), [path]);
 
-  // Fetched once the page is quiet, so the first Ctrl K is instant too.
+  // Fetched once the page is quiet, so the first Ctrl K is instant too. Phones fetch it on the first touch.
   useEffect(() => {
+    if (!matchMedia('(hover: hover)').matches) return;
     const t = setTimeout(load, 4000);
     return () => clearTimeout(t);
   }, []);
@@ -128,7 +129,7 @@ export function Header() {
               Search
               <span aria-hidden="true" className="ml-auto"><KbdPress keys={['mod', 'k']} listen /></span>
             </button>
-            <Button look="quiet" size="icon" aria-label="Search" onClick={() => setSearch(true)} className="lg:hidden">
+            <Button look="quiet" size="icon" aria-label="Search" onPointerDown={load} onClick={() => setSearch(true)} className="lg:hidden">
               <MagnifyingGlassIcon size={20} />
             </Button>
             <ButtonLink href="/contact-us" className="px-4 max-md:hidden" aria-current={path === '/contact-us' ? 'page' : undefined}>Contact</ButtonLink>

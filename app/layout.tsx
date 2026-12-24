@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist_Mono, Manrope } from 'next/font/google';
 import { type ReactNode, ViewTransition } from 'react';
-import { Analytics } from '@vercel/analytics/react';
 import { Footer } from '@/components/site/footer';
 import { Header } from '@/components/site/header';
 import { page, site } from '@/lib/seo';
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ViewTransition default="hai-page"><main id="main">{children}</main></ViewTransition>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-        <Analytics />
       </body>
     </html>
   );

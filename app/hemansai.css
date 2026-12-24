@@ -121,11 +121,12 @@
     width: 100%;
     max-width: 2200px;
     margin-inline: auto;
-    padding-inline: 16px;
+    --hai-pad: 16px;
+    padding-inline: var(--hai-pad);
   }
   .band { padding-block: 64px; }
   @media (min-width: 768px) {
-    .wrap { padding-inline: clamp(24px, 3.5vw, 64px); }
+    .wrap { --hai-pad: clamp(24px, 3.5vw, 64px); }
     .band { padding-block: 96px; }
   }
 
@@ -227,6 +228,18 @@
 .hai-faq button[aria-expanded]:hover > span:first-child { color: inherit; }
 .hai-faq section > div { font-size: 15px; line-height: 22px; }
 .hai-faq button[aria-expanded="true"] > span:last-child { background: var(--chatcn-accent); }
+
+/* The row of products runs to the edge of the screen, and the next card always shows. */
+.hai-rail h3 { font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em; }
+.hai-rail > ul { margin-inline: calc(var(--hai-pad) * -1); padding-inline: var(--hai-pad); scroll-padding-inline: var(--hai-pad); }
+.hai-rail > ul > li { width: min(300px, 100vw - 56px) !important; }
+
+/* Bigger targets for fingers, with the same look. */
+@media (pointer: coarse) {
+  [data-slot="contact-card"] a.underline-offset-2 { padding-block: 10px; margin-block: -10px; }
+  .hai-questions nav button { position: relative; }
+  .hai-questions nav button::after { content: ""; position: absolute; inset: -10px -2px; }
+}
 
 /* Page changes: the old page leaves quickly, the new one settles in. */
 ::view-transition-old(.hai-page) { animation: hai-leave 120ms ease both; }

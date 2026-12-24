@@ -1,9 +1,9 @@
-import { topics } from '@/data/site';
+import { topics } from '../data/site';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WINDOW = 10 * 60 * 1000;
 const LIMIT = 5;
-// Per server instance. It stops a stuck button and simple scripts, not a determined attacker.
+// Per Worker instance. It stops a stuck button and simple scripts, not a determined attacker.
 const recent = new Map<string, number[]>();
 
 function tooMany(ip: string) {
@@ -18,7 +18,7 @@ function tooMany(ip: string) {
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const fail = (status: number) => Response.json({ ok: false }, { status });
 
-export async function POST(request: Request) {
+export async function contact(request: Request, url?: string) {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') return fail(400);
   if (text(body.website, 10)) return Response.json({ ok: true });
@@ -28,9 +28,8 @@ export async function POST(request: Request) {
   const topic = text(body.topic, 60);
   const message = text(body.message, 1500);
   if (!name || !message || !EMAIL.test(email) || !topics.includes(topic)) return fail(400);
-  if (tooMany(request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown')) return fail(429);
+  if (tooMany(request.headers.get('cf-connecting-ip') ?? 'unknown')) return fail(429);
 
-  const url = process.env.DISCORD_WEBHOOK_URL;
   if (!url) {
     console.error('DISCORD_WEBHOOK_URL is not set, so the contact form cannot send.');
     return fail(503);

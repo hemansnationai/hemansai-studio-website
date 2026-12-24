@@ -40,15 +40,18 @@ function check(values: Values): Partial<Values> {
 function Receipt({ topic, values, onAgain }: { topic: string; values: Values; onAgain: () => void }) {
   const [status, setStatus] = useState<RunCheckStatus>('running');
   const title = useRef<HTMLHeadingElement>(null);
+  const top = useRef<HTMLDivElement>(null);
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
+    // The form is longer than the receipt, so on a phone the good news would be above the screen.
+    top.current?.scrollIntoView({ block: 'nearest' });
     const t = setTimeout(() => setStatus('done'), 200);
     return () => clearTimeout(t);
   }, []);
   const rows = [['Topic', topic], ['Name', values.name], ['Email', values.email], ['Message', values.message]];
   return (
     <div className="hai-pop overflow-hidden rounded-3xl border border-chatcn-border">
-      <div className="flex items-center justify-between gap-6 bg-chatcn-bg-subtle p-6 md:p-10">
+      <div ref={top} className="flex items-center justify-between gap-6 bg-chatcn-bg-subtle p-6 md:p-10">
         <div>
           <RunCheck status={status} size={40} aria-hidden="true" className="-ml-2" />
           <h2 ref={title} tabIndex={-1} className="h3 mt-3 outline-none">Message sent.</h2>
