@@ -1,0 +1,12 @@
+# HemansAI
+
+> AI product studio founded by Himanshu Ramchandani. HemansAI builds its own AI products.
+
+## Products
+- [MasterDexter](https://www.masterdexter.io): learn AI by shipping it
+- [Dextar](https://www.dextar.co): private AI, inside your network
+- [AI Engineer Headquarters](https://github.com/hemansnation/AI-Engineer-Headquarters): AI engineering, free and open
+- [Learn](https://www.masterdexter.io/learn): a free AI engineering handbook
+- [Redline](https://www.masterdexter.io/play/redline): a browser driving game
+
+HemansAI is not an investment fund.
